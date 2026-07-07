@@ -1,0 +1,135 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.empty-illustration {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.empty-illustration-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(231,111,81,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20px);
+  z-index: 0;
+}
+
+.empty-center-object {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  z-index: 10;
+  animation: float-subtle 4s ease-in-out infinite;
+  
+  /* Clip the image to a circle to hide its square background */
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(45, 45, 45, 0.08), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-center-object img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15); /* Slightly scale up to ensure perfect clipping edge */
+}
+
+.empty-circular-layout {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  animation: spin-slow 40s linear infinite;
+  z-index: 5;
+}
+
+@keyframes spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.empty-orbit {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Anti-spin so images stay upright */
+  animation: anti-spin-slow 40s linear infinite;
+  
+  /* Clip to hide square backgrounds */
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(45, 45, 45, 0.05);
+}
+
+@keyframes anti-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.empty-orbit img {
+  width: 100%; height: 100%; object-fit: contain;
+}
+
+.empty-emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* 4 items at 90-degree intervals. Container=200px, Item=36px, Radius=80px */
+/* Center is 100px. Offset = 80px. */
+.e-pos-1 { top: 2px; left: 82px; } /* Top */
+.e-pos-2 { top: 82px; left: 162px; } /* Right */
+.e-pos-3 { top: 162px; left: 82px; } /* Bottom */
+.e-pos-4 { top: 82px; left: 2px; } /* Left */
+
+.empty-message {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+@keyframes float-subtle {
+  0% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, calc(-50% - 10px)); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,197 @@
+.workspace-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  padding: 2.5rem;
+  box-shadow: 0 32px 64px rgba(231, 111, 81, 0.08), 
+              0 12px 24px rgba(0, 0, 0, 0.03),
+              inset 0 2px 4px rgba(255, 255, 255, 1);
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.workspace-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(135deg, rgba(231, 111, 81, 0.3) 0%, rgba(244, 162, 97, 0.05) 100%);
+  border-radius: 30px;
+  z-index: -1;
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+.workspace-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 80px rgba(231, 111, 81, 0.12), 
+              0 16px 32px rgba(0, 0, 0, 0.04),
+              inset 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.workspace-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.workspace-label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-optional {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.workspace-textarea,
+.workspace-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  resize: none;
+  line-height: 1.5;
+}
+
+.workspace-textarea:focus,
+.workspace-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(231, 111, 81, 0.1);
+}
+
+.workspace-textarea::placeholder,
+.workspace-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.4;
+}
+
+.workspace-helper {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.workspace-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 2rem 0;
+}
+
+.workspace-analyze-btn {
+  margin-top: 2.5rem;
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary) 0%, #d65f41 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(231, 111, 81, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.workspace-analyze-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(231, 111, 81, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 0 20px rgba(231, 111, 81, 0.4);
+}
+
+.workspace-badge {
+  display: inline-flex;
+  background: rgba(231, 111, 81, 0.1);
+  border: 1px solid rgba(231, 111, 81, 0.2);
+  color: var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.workspace-analyze-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.workspace-analyze-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Ripple effect container */
+.workspace-analyze-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+.workspace-analyze-btn:active::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  transition: 0s;
+}
+
+.analyze-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes animate-slide-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: animate-slide-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (max-width: 768px) {
+  .workspace-card {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+  
+  .workspace-analyze-btn {
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+}

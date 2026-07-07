@@ -1,0 +1,112 @@
+.premium-input-group {
+  position: relative;
+  margin-bottom: var(--spacing-lg);
+  width: 100%;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--spacing-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.premium-input-group.focused .input-wrapper {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(231, 111, 81, 0.1), inset 0 2px 4px rgba(0, 0, 0, 0.02);
+  transform: translateY(-1px);
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  margin-right: var(--spacing-sm);
+  transition: color 0.3s ease;
+}
+
+.premium-input-group.focused .input-icon {
+  color: var(--primary);
+}
+
+.input-content {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 8px 0; /* Push input down */
+}
+
+.premium-input-label {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+  transform-origin: left top;
+}
+
+/* Floating label states via CSS sibling selector */
+.premium-input-field:focus ~ .premium-input-label,
+.premium-input-field:not(:placeholder-shown) ~ .premium-input-label,
+.premium-input-group.has-value .premium-input-label {
+  transform: translateY(-12px) scale(0.75);
+  color: var(--text-secondary);
+}
+
+.premium-input-field:focus ~ .premium-input-label,
+.premium-input-group.focused .premium-input-label {
+  color: var(--primary);
+}
+
+.premium-input-field {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  padding: 0;
+  height: 24px;
+}
+
+/* Fix Chrome Autofill blue background */
+.premium-input-field:-webkit-autofill,
+.premium-input-field:-webkit-autofill:hover, 
+.premium-input-field:-webkit-autofill:focus, 
+.premium-input-field:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  margin-left: var(--spacing-sm);
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+}
+
+.password-toggle:focus {
+  outline: none;
+  color: var(--primary);
+}
